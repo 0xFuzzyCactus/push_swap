@@ -1,29 +1,28 @@
 NAME = push_swap
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
-CPPFLAGS = -I.
+CFLAGS = -Wall -Wextra -Werror -Iinclude
 
-SRCS = push_swap.c \
-       read_flags.c \
-       str2int.c \
-       ft_split.c \
-       ft_atoi.c \
-       ft_strncmp.c \
-       check_dup_error.c \
-       stack_utils.c \
-       ranking.c \
-       Operations/move.c \
-       Operations/push.c \
-       Operations/Rotate.c \
-       Operations/R_rotate.c \
-       Algorithms/simple.c \
-       Algorithms/medium.c \
-       Algorithms/complex.c \
-       get_disorder.c \
-       bench.c \
-       printf.c \
-	   main.c
+SRCS = src/core/main.c \
+       src/core/push_swap.c \
+       src/parsing/read_flags.c \
+       src/parsing/str2int.c \
+       src/parsing/check_dup_error.c \
+       src/stack/stack_utils.c \
+       src/stack/ranking.c \
+       src/operations/move.c \
+       src/operations/push.c \
+       src/operations/Rotate.c \
+       src/operations/R_rotate.c \
+       src/algorithms/simple.c \
+       src/algorithms/medium.c \
+       src/algorithms/complex.c \
+       src/algorithms/get_disorder.c \
+       src/benchmark/bench.c \
+       src/utils/ft_split.c \
+       src/utils/ft_atoi.c \
+       src/utils/ft_strncmp.c \
+       src/utils/printf.c
 
 OBJS = $(SRCS:.c=.o)
 
@@ -32,8 +31,8 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.c push_swap.h
-	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+%.o: %.c include/push_swap.h
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)

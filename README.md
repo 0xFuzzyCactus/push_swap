@@ -8,9 +8,40 @@ A C program that sorts unique integers using two stacks, A and B. It prints the 
 
 It supports Simple, Medium, Complex, and Adaptive strategies, plus optional benchmark statistics.
 
+## How it works
+
+![Push_swap workflow: input validation, stack setup, strategy selection, operations, and cleanup](docs/push-swap-workflow.png)
+
+## Project structure
+
+```text
+push_swap/
+├── Makefile
+├── README.md
+├── docs/
+│   └── push-swap-workflow.png
+├── include/
+│   └── push_swap.h
+└── src/
+    ├── core/          # main.c, push_swap.c
+    ├── parsing/       # read_flags.c, str2int.c, check_dup_error.c
+    ├── stack/         # stack_utils.c, ranking.c
+    ├── operations/    # move.c, push.c, Rotate.c, R_rotate.c
+    ├── algorithms/    # simple.c, medium.c, complex.c, get_disorder.c
+    ├── benchmark/     # bench.c
+    └── utils/         # ft_split.c, ft_atoi.c, ft_strncmp.c, printf.c
+```
+
+`core` handles program startup and strategy selection. `parsing` reads and
+validates arguments, while `stack` manages nodes and assigns value ranks.
+`operations` contains the stack instructions, and `algorithms` contains the
+sorting strategies and disorder calculation. `benchmark` reports operation
+counts; `utils` provides string, conversion, and output helpers.
+
 ## Instructions
 
-You need Make, a C compiler, and a Unix-like system. No external libraries are required.
+You need Make, a C compiler (`cc` by default), and a Unix-like system. No external
+libraries are required. Run the following commands from the project root:
 
 ```sh
 make
@@ -19,18 +50,25 @@ make
 ./push_swap --medium 8 3 -2 7 0 4
 ```
 
-The program prints operations such as `pb`, `pa`, and `ra`, one per line.
+The executable is created at `./push_swap`. It prints operations such as `pb`,
+`pa`, and `ra`, one per line.
+
+The Makefile compiles with `-Wall -Wextra -Werror` and uses `-Iinclude` to find
+`push_swap.h`. Each `.c` file produces a `.o` file in the same directory; for
+example, `src/core/main.c` produces `src/core/main.o`. There is no separate
+object directory. Editing the shared header also triggers recompilation.
 
 | Command | Purpose |
 | --- | --- |
 | `make` | Build the program. |
-| `make clean` | Remove object files. |
+| `make clean` | Remove `.o` files from the source directories; keep the executable. |
 | `make fclean` | Remove objects and executable. |
 | `make re` | Rebuild everything. |
 
 ### Options
 
-Put options before the numbers. Use one strategy option and, optionally, `--bench`.
+Put options before the numbers. Use at most one strategy option and, optionally,
+`--bench`. Without a strategy option, the program selects Adaptive.
 
 | Option | Strategy |
 | --- | --- |
@@ -46,18 +84,19 @@ Sorted input produces no operations. Running without arguments produces no outpu
 
 **Current limitation:** inputs of five or fewer numbers always use Simple. This overrides explicit strategy flags and conflicts with the subject's requirement that selectors work at every size.
 
-### Benchmark and checker
+### Benchmark
 
 ```sh
 # Save instructions and statistics separately
 ./push_swap --bench 3 2 1 > operations.txt 2> benchmark.txt
 
-# Check that the instructions sort the input
-./push_swap 3 2 1 | ./checker/checker_os 3 2 1
-# Expected: OK
+# Combine a strategy with benchmark output
+./push_swap --medium --bench 8 3 -2 7 0 4
 ```
 
-The included checkers are Linux x86-64 binaries. `checker/ubuntu_checker` is another available option.
+Checker executables are not included in this repository. If you use an external
+checker, pipe the program's standard output into it and supply the same input
+numbers to both programs.
 
 ## Algorithms
 
